@@ -10,10 +10,14 @@ os.makedirs(logs_path, exist_ok=True)
 
 LOG_FILE_PATH = os.path.join(logs_path, LOG_FILE)
 
+# Configure logging to output to both file and console
 logging.basicConfig(
-    filename=LOG_FILE_PATH,
     level=logging.INFO,
     format='[%(asctime)s] %(lineno)d %(filename)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler(LOG_FILE_PATH),  # Log to file
+        logging.StreamHandler()  # Log to console/terminal
+    ]
 )
 
 
