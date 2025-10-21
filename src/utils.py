@@ -2,7 +2,6 @@ import os
 import sys
 import dill
 
-from sklearn.metrics import r2_score
 
 from src.exception import CustomException
 from src.logger import logging
@@ -21,6 +20,7 @@ def save_object(file_path, obj):
         raise CustomException(e, sys)
     
 def evaluate_models(X_train, y_train, X_test, y_test, models):
+    from sklearn.metrics import r2_score
     try:
         report = {}
 
